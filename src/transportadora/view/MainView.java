@@ -19,6 +19,8 @@ import transportadora.controller.EntregaController;
 import java.awt.Font;
 import javax.swing.ImageIcon;
 import java.awt.Color;
+import java.awt.Panel;
+import java.awt.Canvas;
 
 public class MainView extends JFrame {
 
@@ -36,6 +38,12 @@ public class MainView extends JFrame {
 	private final ButtonGroup buttonGroupFrete = new ButtonGroup();
 
 	private EntregaController controller = new EntregaController();
+	private JLabel fundoImagem;
+	private JPanel panel;
+	private JPanel panel_1;
+	private JPanel panel_2;
+	private JPanel panel_3;
+	private JPanel panel_4;
 
 	public MainView() {
 		setTitle("Transportadora e Entregas");
@@ -44,12 +52,58 @@ public class MainView extends JFrame {
 		contentPane = new JPanel();
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-
-		JLabel lblCpf = new JLabel("CPF:");
-		lblCpf.setFont(new Font("Tahoma", Font.BOLD, 12));
-		lblCpf.setForeground(new Color(255, 255, 255));
-		lblCpf.setBounds(20, 20, 150, 20);
-		contentPane.add(lblCpf);
+		
+		panel_4 = new JPanel();
+		panel_4.setBackground(new Color(0, 128, 192));
+		panel_4.setBounds(20, 249, 185, 25);
+		contentPane.add(panel_4);
+		
+				JLabel lblOpcoes = new JLabel("Opções Adicionais de Envio:");
+				panel_4.add(lblOpcoes);
+				lblOpcoes.setFont(new Font("Tahoma", Font.BOLD, 12));
+				lblOpcoes.setBackground(new Color(255, 255, 255));
+				lblOpcoes.setForeground(new Color(255, 255, 255));
+		
+		panel_3 = new JPanel();
+		panel_3.setBackground(new Color(0, 128, 192));
+		panel_3.setBounds(20, 189, 140, 20);
+		contentPane.add(panel_3);
+		
+				JLabel lblFrete = new JLabel("Modalidade de Frete:");
+				panel_3.add(lblFrete);
+				lblFrete.setForeground(new Color(255, 255, 255));
+				lblFrete.setFont(new Font("Tahoma", Font.BOLD, 12));
+		
+		panel_2 = new JPanel();
+		panel_2.setBackground(new Color(0, 128, 192));
+		panel_2.setBounds(20, 129, 250, 24);
+		contentPane.add(panel_2);
+		
+				JLabel lblLocal = new JLabel("Local de Entrega (endereço completo):");
+				panel_2.add(lblLocal);
+				lblLocal.setForeground(new Color(255, 255, 255));
+				lblLocal.setFont(new Font("Tahoma", Font.BOLD, 12));
+		
+		panel_1 = new JPanel();
+		panel_1.setBackground(new Color(0, 135, 192));
+		panel_1.setBounds(20, 73, 110, 24);
+		contentPane.add(panel_1);
+		
+				JLabel lblNome = new JLabel("Nome do Cliente:");
+				panel_1.add(lblNome);
+				lblNome.setForeground(new Color(255, 255, 255));
+				lblNome.setBackground(new Color(255, 255, 255));
+				lblNome.setFont(new Font("Tahoma", Font.BOLD, 12));
+		
+		panel = new JPanel();
+		panel.setBackground(new Color(0, 128, 192));
+		panel.setBounds(20, 11, 46, 24);
+		contentPane.add(panel);
+		
+				JLabel lblCpf = new JLabel("CPF:");
+				panel.add(lblCpf);
+				lblCpf.setFont(new Font("Tahoma", Font.BOLD, 12));
+				lblCpf.setForeground(new Color(255, 255, 255));
 
 		txtCpf = new JTextField();
 		txtCpf.setBackground(new Color(255, 255, 255));
@@ -57,34 +111,15 @@ public class MainView extends JFrame {
 		contentPane.add(txtCpf);
 		txtCpf.setColumns(10);
 
-		JLabel lblNome = new JLabel("Nome do Cliente:");
-		lblNome.setForeground(new Color(255, 255, 255));
-		lblNome.setBackground(new Color(255, 255, 255));
-		lblNome.setFont(new Font("Tahoma", Font.BOLD, 12));
-		lblNome.setBounds(20, 76, 150, 20);
-		contentPane.add(lblNome);
-
 		txtNome = new JTextField();
 		txtNome.setBounds(20, 98, 460, 24);
 		contentPane.add(txtNome);
 		txtNome.setColumns(10);
 
-		JLabel lblLocal = new JLabel("Local de Entrega (endereço completo):");
-		lblLocal.setForeground(new Color(255, 255, 255));
-		lblLocal.setFont(new Font("Tahoma", Font.BOLD, 12));
-		lblLocal.setBounds(20, 132, 300, 20);
-		contentPane.add(lblLocal);
-
 		txtLocal = new JTextField();
 		txtLocal.setBounds(20, 154, 460, 24);
 		contentPane.add(txtLocal);
 		txtLocal.setColumns(10);
-
-		JLabel lblFrete = new JLabel("Modalidade de Frete:");
-		lblFrete.setForeground(new Color(255, 255, 255));
-		lblFrete.setFont(new Font("Tahoma", Font.BOLD, 12));
-		lblFrete.setBounds(20, 195, 200, 20);
-		contentPane.add(lblFrete);
 
 		rdbPadrao = new JRadioButton("Padrão");
 		rdbPadrao.setFont(new Font("Tahoma", Font.BOLD, 11));
@@ -104,10 +139,6 @@ public class MainView extends JFrame {
 		buttonGroupFrete.add(rdbEconomico);
 		rdbEconomico.setBounds(310, 218, 140, 24);
 		contentPane.add(rdbEconomico);
-
-		JLabel lblOpcoes = new JLabel("Opções Adicionais de Envio:");
-		lblOpcoes.setBounds(20, 258, 250, 20);
-		contentPane.add(lblOpcoes);
 
 		chkSeguro = new JCheckBox("Seguro de Carga");
 		chkSeguro.setFont(new Font("Tahoma", Font.BOLD, 11));
@@ -149,10 +180,10 @@ public class MainView extends JFrame {
 		btnMaisInfo.setBounds(344, 349, 140, 30);
 		contentPane.add(btnMaisInfo);
 		
-		JLabel lblNewLabel = new JLabel("New label");
-		lblNewLabel.setIcon(new ImageIcon("C:\\Users\\aluno\\Downloads\\caixas-de-cartao-dispostas-sobre-um-fundo-azul-prontas-para-envio-e-preparacao-da-entrega_124717-145.jpg"));
-		lblNewLabel.setBounds(-124, -105, 643, 620);
-		contentPane.add(lblNewLabel);
+		fundoImagem = new JLabel("New label");
+		fundoImagem.setIcon(new ImageIcon("C:\\Users\\aluno\\Downloads\\inagem.jpg"));
+		fundoImagem.setBounds(0, 0, 504, 411);
+		contentPane.add(fundoImagem);
 	}
 
 	private String getTipoFrete() {
